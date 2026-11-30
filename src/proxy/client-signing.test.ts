@@ -426,7 +426,7 @@ describe("project-access JWT signing form (bigmodel OAuth)", () => {
           mintUrls.push(url); mintAuths.push(auth);
           // Bearer form on access_tokens
           expect(auth).toBe(`Bearer ${OAUTH}`);
-          expect(JSON.parse(String(init?.body))).toEqual({ clientType: "zcode", clientVersion: "3.19.1" });
+          expect(JSON.parse(String(init?.body))).toEqual({ clientType: "zcode", clientVersion: "4.0.0" });
           return new Response(JSON.stringify({ code: 200, data: { accessToken: mintedJwt } }), { status: 200 });
         }
         if (url.endsWith("/api/paas/c1f3a7e2/v2/client")) {
@@ -438,7 +438,7 @@ describe("project-access JWT signing form (bigmodel OAuth)", () => {
     });
 
     const signed = await manager.sign(JWT_URL, BASE_PAIRS, {
-      credential: CRED, appVersion: "3.8.1", oauthAccessToken: OAUTH, provider: "bigmodel",
+      credential: CRED, appVersion: "3.8.1", oauthAccessToken: OAUTH, provider: "zai_cn",
     });
     expect(pair(signed, "X-Client-Sig")).toBeDefined();
     expect(mintUrls.some((u) => u.includes("/api_keys/testkey/access_tokens"))).toBeTrue();
@@ -456,7 +456,7 @@ describe("project-access JWT signing form (bigmodel OAuth)", () => {
         throw new Error(`unexpected fetch: ${url}`);
       }) as unknown as typeof fetch,
     });
-    const cred = { credential: CRED, appVersion: "3.8.1", oauthAccessToken: OAUTH, provider: "bigmodel" as const };
+    const cred = { credential: CRED, appVersion: "3.8.1", oauthAccessToken: OAUTH, provider: "zai_cn" as const };
     await manager.sign(JWT_URL, BASE_PAIRS, cred);
     await manager.sign(JWT_URL, BASE_PAIRS, cred);
     expect(mints).toBe(1); // negative cache: no re-mint inside the window
